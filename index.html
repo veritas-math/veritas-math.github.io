@@ -11,15 +11,15 @@
 <script>
 (function () {
   var DEST = 'https://m.place.naver.com/place/3314049497/home?entry=pll&bk_query=%EB%B2%A0%EB%A6%AC%ED%83%80%EC%8A%A4%ED%83%84%EB%B2%8C';
+  var LOG = 'https://script.google.com/macros/s/AKfycbxs11VAYEi1lK3KqLPjxt25dNRW2cACdVsINtiYcE1V7a8VUk2hFbbzwPxNR63e5qRpNA/exec';
+  var KEY = 'vrm-flyer-7k2q9';
   var done = false;
   function go() { if (done) return; done = true; location.replace(DEST); }
   try {
     var ua = navigator.userAgent || '';
     var isBot = navigator.webdriver || /bot|crawl|spider|slurp|headless|preview|lighthouse/i.test(ua);
     if (!isBot) {
-      var p = ['s', 'cript.google.com/macros/s/', 'AKfycbxs11VAYEi1lK3KqLPjxt25dNRW2cACdVsINtiYcE1V7a8VUk2hFbbzwPxNR63e5qRpNA', '/exec'];
-      var u = 'http' + p[0] + '://' + p[1] + p[2] + p[3] +
-        '?k=' + ['vrm', 'flyer', '7k2q9'].join('-') +
+      var u = LOG + '?k=' + KEY +
         '&src=' + encodeURIComponent(new URLSearchParams(location.search).get('src') || 'flyer') +
         '&ua=' + encodeURIComponent(ua.slice(0, 300)) + '&t=' + Date.now();
       fetch(u, { mode: 'no-cors', keepalive: true, cache: 'no-store' });
